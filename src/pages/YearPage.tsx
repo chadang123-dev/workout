@@ -6,10 +6,11 @@ import { Section, Stat, Progress } from '../components/ui'
 import { Heatmap } from '../components/Heatmap'
 import { Modal } from '../components/Modal'
 import { fmt } from '../lib/num'
+import { goalEmoji, medal } from '../lib/emoji'
 import { monthLabel, parseYmd } from '../lib/dates'
 
 const axis = { fontSize: 11, fill: '#64748b' }
-const tip = { borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }
+const tip = { borderRadius: 12, border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0', fontSize: 12 }
 
 export function YearPage({ today, openDay }: { today: string; openDay: (d: string) => void }) {
   const goals = useWorkout((s) => s.goals)
@@ -19,7 +20,7 @@ export function YearPage({ today, openDay }: { today: string; openDay: (d: strin
   const [year, setYear] = useState(Number(today.slice(0, 4)))
   const [detail, setDetail] = useState<MonthStat | null>(null)
   const ys = useMemo(() => yearStat(year, data), [year, data])
-  const chart = ys.months.map((m, i) => ({ name: `${i + 1}월`, rate: m.rate === null ? 0 : Math.round(m.rate), days: m.workoutDays, has: m.rate !== null, m }))
+  const chart = ys.months.map((m, i) => ({ name: `${i + 1}`, rate: m.rate === null ? 0 : Math.round(m.rate), days: m.workoutDays, has: m.rate !== null, m }))
   const thisYear = Number(today.slice(0, 4))
 
   return (
@@ -35,63 +36,63 @@ export function YearPage({ today, openDay }: { today: string; openDay: (d: strin
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Stat label="총 운동 일수" value={`${ys.workoutDays}일`} sub={year === thisYear ? `올해 ${dayOfYear(today)}일 중` : undefined} />
-        <Stat label="월평균 달성률" value={ys.avgRate === null ? '-' : `${fmt(ys.avgRate, 0)}%`} sub="목표 있던 달 평균" />
-        <Stat label="달성 완료 목표" value={`${ys.completedGoals}개`} sub="월별 목표 100% 달성 합계" />
-        <Stat label="최장 연속 운동" value={`${ys.longestStreak}일`} sub="🔥 스트릭" />
+        <Stat emoji="📅" label="총 운동 일수" value={`${ys.workoutDays}일`} sub={year === thisYear ? `올해 ${dayOfYear(today)}일 중` : undefined} />
+        <Stat emoji="🎯" label="월평균 달성률" value={ys.avgRate === null ? '-' : `${fmt(ys.avgRate, 0)}%`} sub="목표 있던 달 평균" />
+        <Stat emoji="🏅" label="달성 완료 목표" value={`${ys.completedGoals}개`} sub="월별 목표 100% 달성 합계" />
+        <Stat emoji="🔥" label="최장 연속 운동" value={`${ys.longestStreak}일`} sub="스트릭" />
       </div>
 
-      <Section title="월별 달성률 (%)" right={<span className="text-xs text-slate-400">막대를 누르면 상세</span>}>
+      <Section title="📊 월별 달성률 (%)" right={<span className="text-xs text-slate-500">막대를 누르면 상세</span>}>
         <div className="h-48">
           <ResponsiveContainer>
             <BarChart data={chart} margin={{ top: 16, right: 4, left: -20, bottom: 0 }}>
-              <CartesianGrid vertical={false} stroke="#eef2f7" />
+              <CartesianGrid vertical={false} stroke="#1e293b" />
               <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} interval={0} />
               <YAxis tick={axis} axisLine={false} tickLine={false} domain={[0, 100]} ticks={[0, 50, 100]} />
-              <Tooltip contentStyle={tip} cursor={{ fill: '#f1f5f9' }} formatter={(v) => [`${v}%`, '달성률']} />
+              <Tooltip labelFormatter={(l) => `${l}월`} contentStyle={tip} cursor={{ fill: 'rgba(255,255,255,0.04)' }} formatter={(v) => [`${v}%`, '달성률']} />
               <Bar dataKey="rate" radius={[4, 4, 0, 0]} isAnimationActive={false} onClick={(d) => (d as unknown as { has: boolean; m: MonthStat }).has && setDetail((d as unknown as { m: MonthStat }).m)} className="cursor-pointer">
                 {chart.map((c) => (
-                  <Cell key={c.name} fill={c.rate >= 100 ? '#2563eb' : 'var(--series-1)'} />
+                  <Cell key={c.name} fill={c.rate >= 100 ? '#60a5fa' : 'var(--series-1)'} />
                 ))}
-                <LabelList dataKey="rate" position="top" fontSize={10} fill="#475569" formatter={(v) => (Number(v) > 0 ? v : '')} />
+                <LabelList dataKey="rate" position="top" fontSize={10} fill="#94a3b8" formatter={(v) => (Number(v) > 0 ? v : '')} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
       </Section>
 
-      <Section title="월별 운동 일수">
+      <Section title="🗓️ 월별 운동 일수">
         <div className="h-40">
           <ResponsiveContainer>
             <BarChart data={chart} margin={{ top: 16, right: 4, left: -20, bottom: 0 }}>
-              <CartesianGrid vertical={false} stroke="#eef2f7" />
+              <CartesianGrid vertical={false} stroke="#1e293b" />
               <XAxis dataKey="name" tick={axis} axisLine={false} tickLine={false} interval={0} />
               <YAxis tick={axis} axisLine={false} tickLine={false} allowDecimals={false} />
-              <Tooltip contentStyle={tip} cursor={{ fill: '#f1f5f9' }} formatter={(v) => [`${v}일`, '운동 일수']} />
+              <Tooltip labelFormatter={(l) => `${l}월`} contentStyle={tip} cursor={{ fill: 'rgba(255,255,255,0.04)' }} formatter={(v) => [`${v}일`, '운동 일수']} />
               <Bar dataKey="days" fill="var(--series-2)" radius={[4, 4, 0, 0]} isAnimationActive={false}>
-                <LabelList dataKey="days" position="top" fontSize={10} fill="#475569" formatter={(v) => (Number(v) > 0 ? v : '')} />
+                <LabelList dataKey="days" position="top" fontSize={10} fill="#94a3b8" formatter={(v) => (Number(v) > 0 ? v : '')} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
       </Section>
 
-      <Section title={`${year}년 운동 잔디`} right={<span className="text-xs text-slate-400">칸을 누르면 그날 기록</span>}>
+      <Section title={`🌱 ${year}년 운동 잔디`} right={<span className="text-xs text-slate-500">칸을 누르면 그날 기록</span>}>
         <Heatmap year={year} logs={data.logs} today={today} onPick={openDay} />
       </Section>
 
-      <Section title="월별 상세">
+      <Section title="🏅 월별 메달 · 상세">
         <div className="grid grid-cols-4 gap-2">
           {ys.months.map((m, i) => (
             <button
               key={m.month}
               disabled={m.rate === null}
               onClick={() => setDetail(m)}
-              className={`rounded-xl p-2 text-center ring-1 ${m.rate === null ? 'text-slate-300 ring-slate-100' : m.rate >= 100 ? 'bg-blue-50 ring-blue-200' : 'bg-emerald-50/60 ring-emerald-100'}`}
+              className={`rounded-xl p-2 text-center ring-1 ${m.rate === null ? 'text-slate-600 ring-slate-800' : m.rate >= 100 ? 'bg-blue-500/15 ring-blue-500/40' : 'bg-emerald-500/10 ring-emerald-500/20'}`}
             >
               <div className="text-xs font-semibold">{i + 1}월</div>
               <div className="text-sm font-bold tabular-nums">{m.rate === null ? '-' : `${fmt(m.rate, 0)}%`}</div>
-              {m.rate !== null && m.rate >= 100 && <div className="text-[10px]">🏅</div>}
+              <div className="h-4 text-sm leading-4">{medal(m.rate)}</div>
             </button>
           ))}
         </div>
@@ -99,15 +100,17 @@ export function YearPage({ today, openDay }: { today: string; openDay: (d: strin
 
       {detail && (
         <Modal title={`${monthLabel(detail.month)} 상세`} onClose={() => setDetail(null)}>
-          <p className="mb-3 text-sm text-slate-500">
+          <p className="mb-3 text-sm text-slate-400">
             달성률 {detail.rate === null ? '-' : `${fmt(detail.rate, 0)}%`} · 운동 {detail.workoutDays}일 · 완료 {detail.completed}/{detail.goals.length}
           </p>
           <ul className="space-y-3">
             {detail.goals.map((g) => (
               <li key={g.goal.id}>
                 <div className="mb-1 flex justify-between text-sm">
-                  <b>{g.goal.name}</b>
-                  <span className="tabular-nums text-slate-600">
+                  <b>
+                    {goalEmoji(g.goal)} {g.goal.name}
+                  </b>
+                  <span className="tabular-nums text-slate-300">
                     {fmt(g.total)} / {fmt(g.goal.target)}
                     {g.goal.unit} ({fmt(g.pct, 0)}%)
                   </span>

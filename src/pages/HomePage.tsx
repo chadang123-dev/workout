@@ -52,7 +52,8 @@ export function HomePage({
   return (
     <div className="space-y-4">
       {empty && (
-        <div className="card text-center text-sm text-slate-600">
+        <div className="card text-center text-sm text-slate-300">
+          <div className="mb-2 text-4xl">🏃‍♀️🏋️🧘</div>
           <p className="mb-3">처음이시네요! 목표 탭에서 이번 달 목표를 정해 보세요.</p>
           <div className="flex justify-center gap-2">
             <button className="btn-primary" onClick={goToGoals}>
@@ -69,7 +70,7 @@ export function HomePage({
 
       <div className="flex items-end justify-between">
         <div>
-          <div className="text-xs font-semibold text-slate-500">{isToday ? '오늘 기록' : '지난 날 기록 수정'}</div>
+          <div className="text-xs font-semibold text-slate-400">{isToday ? '오늘 기록' : '지난 날 기록 수정'}</div>
           <div className="text-xl font-extrabold">
             {d.getMonth() + 1}월 {d.getDate()}일 ({WEEK[d.getDay()]})
           </div>
@@ -80,14 +81,18 @@ export function HomePage({
               오늘로
             </button>
           )}
-          {streak > 0 && <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">🔥 {streak}일 연속</span>}
+          {streak > 0 && (
+            <span className="rounded-full bg-orange-500/15 px-2.5 py-1 text-xs font-bold text-orange-300 ring-1 ring-orange-500/30">
+              {streak >= 7 ? '🔥🔥' : '🔥'} {streak}일 연속
+            </span>
+          )}
         </div>
       </div>
 
       {selGoals.length === 0 ? (
-        <div className="card text-center text-sm text-slate-500">
+        <div className="card text-center text-sm text-slate-400">
           {monthLabel(selMonth)} 목표가 없어요.{' '}
-          <button className="font-semibold text-emerald-700 underline" onClick={goToGoals}>
+          <button className="font-semibold text-emerald-300 underline" onClick={goToGoals}>
             목표 정하기
           </button>
         </div>
@@ -101,7 +106,7 @@ export function HomePage({
 
       <section className="card">
         <label className="label" htmlFor="memo">
-          메모 (선택) · 번외 운동이나 컨디션
+          📝 메모 (선택) · 번외 운동이나 컨디션
         </label>
         <textarea
           id="memo"

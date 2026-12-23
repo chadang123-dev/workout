@@ -7,14 +7,15 @@ import { judgeMonth } from './lib/pace'
 import { monthTotals, isWorkoutDay } from './lib/stats'
 import { notifyOncePerDay } from './lib/notify'
 import { todayStr } from './lib/dates'
+import { mottoOf } from './lib/emoji'
 
 const YearPage = lazy(() => import('./pages/YearPage').then((m) => ({ default: m.YearPage })))
 
 const TABS = [
-  { id: 'home', label: '기록', icon: '✓' },
-  { id: 'goals', label: '목표', icon: '◎' },
-  { id: 'year', label: '1년 성과', icon: '▦' },
-  { id: 'settings', label: '설정', icon: '⚙' },
+  { id: 'home', label: '기록', icon: '🏃' },
+  { id: 'goals', label: '목표', icon: '🎯' },
+  { id: 'year', label: '1년 성과', icon: '🏆' },
+  { id: 'settings', label: '설정', icon: '⚙️' },
 ] as const
 type Tab = (typeof TABS)[number]['id']
 const readHash = (): Tab => {
@@ -77,10 +78,17 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-lg">
-      <header className="sticky top-0 z-20 bg-slate-50/90 px-4 pb-2 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur">
-        <h1 className="text-lg font-extrabold">
-          {tab === 'home' ? '🏃 운동 기록' : TABS.find((t) => t.id === tab)?.label}
-        </h1>
+      <header className="sticky top-0 z-20 bg-[#0b0f17]/90 px-4 pb-2 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur">
+        {tab === 'home' ? (
+          <div>
+            <h1 className="text-lg font-extrabold">🏃 운동 기록</h1>
+            <p className="text-xs font-medium text-emerald-300/80">{mottoOf(today)}</p>
+          </div>
+        ) : (
+          <h1 className="text-lg font-extrabold">
+            {TABS.find((t) => t.id === tab)?.icon} {TABS.find((t) => t.id === tab)?.label}
+          </h1>
+        )}
       </header>
       <main className="px-4 pb-28 pt-2">
         {tab === 'home' && (
@@ -88,22 +96,22 @@ export default function App() {
         )}
         {tab === 'goals' && <GoalsPage month={goalMonth} setMonth={setGoalMonth} today={today} />}
         {tab === 'year' && (
-          <Suspense fallback={<div className="card text-sm text-slate-500">불러오는 중…</div>}>
+          <Suspense fallback={<div className="card text-sm text-slate-400">불러오는 중…</div>}>
             <YearPage today={today} openDay={openDay} />
           </Suspense>
         )}
         {tab === 'settings' && <SettingsPage />}
       </main>
-      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">
+      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-800 bg-[#0b0f17]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <div className="mx-auto grid max-w-lg grid-cols-4">
           {TABS.map((t) => (
             <button
               key={t.id}
               onClick={() => go(t.id)}
               aria-current={tab === t.id ? 'page' : undefined}
-              className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${tab === t.id ? 'text-emerald-700' : 'text-slate-500'}`}
+              className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition ${tab === t.id ? 'text-emerald-300' : 'text-slate-500'}`}
             >
-              <span className="text-lg leading-none">{t.icon}</span>
+              <span className={`text-xl leading-none transition ${tab === t.id ? 'scale-110 drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'opacity-50 grayscale'}`}>{t.icon}</span>
               {t.label}
             </button>
           ))}

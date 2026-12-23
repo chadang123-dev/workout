@@ -31,13 +31,13 @@ export function MiniCalendar({
         </button>
         <div className="text-center">
           <div className="text-sm font-bold">{monthLabel(month)}</div>
-          <div className="text-xs text-emerald-700">운동한 날 {count}일</div>
+          <div className="text-xs text-emerald-300">💪 운동한 날 {count}일</div>
         </div>
         <button className="btn-ghost h-9 w-9 p-0" onClick={() => onMonth(shiftMonth(month, 1))} disabled={!canNext} aria-label="다음 달">
           ▶
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-slate-400">
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500">
         {WEEK.map((w) => (
           <div key={w}>{w}</div>
         ))}
@@ -58,16 +58,16 @@ export function MiniCalendar({
               aria-label={`${Number(d.slice(8))}일${worked ? ' 운동함' : ''}`}
               aria-pressed={isSel}
               className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm tabular-nums transition ${
-                isSel ? 'bg-slate-900 font-bold text-white' : worked ? 'bg-emerald-100 font-semibold text-emerald-900' : 'text-slate-700'
-              } ${d === today && !isSel ? 'ring-2 ring-emerald-500' : ''} disabled:text-slate-300`}
+                isSel ? 'bg-emerald-400 font-bold text-slate-950' : worked ? 'bg-emerald-500/25 font-semibold text-emerald-200' : 'text-slate-200'
+              } ${d === today && !isSel ? 'ring-2 ring-emerald-400' : ''} disabled:text-slate-600`}
             >
               {Number(d.slice(8))}
-              {worked && <span className={`absolute bottom-1 h-1.5 w-1.5 rounded-full ${isSel ? 'bg-emerald-300' : 'bg-emerald-600'}`} />}
+              {worked && <span className={`absolute bottom-1 h-1.5 w-1.5 rounded-full ${isSel ? 'bg-slate-950' : 'bg-emerald-400'}`} />}
             </button>
           )
         })}
       </div>
-      <p className="mt-2 text-center text-[11px] text-slate-400">날짜를 누르면 그날 기록을 보고 고칠 수 있어요</p>
+      <p className="mt-2 text-center text-[11px] text-slate-500">날짜를 누르면 그날 기록을 보고 고칠 수 있어요</p>
     </section>
   )
 }

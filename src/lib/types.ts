@@ -5,6 +5,8 @@ export interface Goal {
   unit: string
   /** 출석형: 하루에 1번까지만 (일/회/번 단위) */
   daily: boolean
+  /** 카드에 보일 이모지 (없으면 목표명으로 자동) */
+  emoji?: string
 }
 
 export interface DayLog {

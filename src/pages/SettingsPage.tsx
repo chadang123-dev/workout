@@ -31,17 +31,17 @@ export function SettingsPage() {
               max={14}
               value={settings.warnDays}
               onChange={(e) => updateSettings({ warnDays: +e.target.value })}
-              className="flex-1 accent-emerald-600"
+              className="flex-1 accent-emerald-400"
               aria-label="월말 경고 시작"
             />
             <b className="w-14 text-right tabular-nums">D-{settings.warnDays}</b>
           </div>
-          <p className="mt-1 text-xs text-slate-500">월말까지 {settings.warnDays}일 이하 남았는데 달성률 70% 미만이면 주황 경고를 띄워요.</p>
+          <p className="mt-1 text-xs text-slate-400">월말까지 {settings.warnDays}일 이하 남았는데 달성률 70% 미만이면 주황 경고를 띄워요.</p>
         </label>
         <label className="mt-4 flex items-center gap-2 text-sm">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-emerald-600"
+            className="h-4 w-4 accent-emerald-400"
             checked={settings.notify}
             disabled={!notificationsSupported()}
             onChange={async (e) => {
@@ -53,13 +53,13 @@ export function SettingsPage() {
           />
           {notificationsSupported() ? '일일 알림 (앱을 열 때 하루 한 번, 가장 급한 목표 안내)' : '이 브라우저는 알림을 지원하지 않아요'}
         </label>
-        <p className="mt-1 text-xs text-slate-500">웹 앱이라 앱을 닫아 두면 알림이 오지 않아요. 홈 화면 상단 배너는 항상 표시돼요.</p>
+        <p className="mt-1 text-xs text-slate-400">웹 앱이라 앱을 닫아 두면 알림이 오지 않아요. 홈 화면 상단 배너는 항상 표시돼요.</p>
       </Section>
 
       <Section title="백업 · 기기 옮기기">
-        <div className="rounded-xl bg-emerald-50 p-3">
-          <div className="text-sm font-semibold text-emerald-900">📱↔💻 텍스트로 옮기기</div>
-          <p className="mt-1 text-xs text-emerald-900/80">복사한 텍스트를 카톡 "나와의 채팅"으로 보내고, 다른 기기에서 붙여넣으면 끝.</p>
+        <div className="rounded-xl bg-emerald-500/15 p-3">
+          <div className="text-sm font-semibold text-emerald-200">📱↔💻 텍스트로 옮기기</div>
+          <p className="mt-1 text-xs text-emerald-200/80">복사한 텍스트를 카톡 "나와의 채팅"으로 보내고, 다른 기기에서 붙여넣으면 끝.</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button
               className="btn-primary"
@@ -96,7 +96,7 @@ export function SettingsPage() {
             }}
           />
         </div>
-        <p className="mt-2 text-xs text-slate-500">데이터는 이 브라우저에만 저장돼요. 가끔 백업해 두세요.</p>
+        <p className="mt-2 text-xs text-slate-400">데이터는 이 브라우저에만 저장돼요. 가끔 백업해 두세요.</p>
       </Section>
 
       <Section title="테스트용">
@@ -104,17 +104,17 @@ export function SettingsPage() {
           <button className="btn-ghost" onClick={() => confirm('샘플 데이터로 바꿀까요? 지금 기록은 사라져요.') && (loadSample(), setMsg('샘플 데이터를 불러왔어요.'))}>
             샘플 데이터 불러오기
           </button>
-          <button className="btn-ghost text-rose-600" onClick={() => confirm('모든 기록과 목표를 지울까요? 되돌릴 수 없어요.') && (resetAll(), setMsg('초기화했어요.'))}>
+          <button className="btn-ghost text-rose-400" onClick={() => confirm('모든 기록과 목표를 지울까요? 되돌릴 수 없어요.') && (resetAll(), setMsg('초기화했어요.'))}>
             전체 초기화
           </button>
         </div>
       </Section>
 
-      {msg && <p className="text-center text-sm font-semibold text-slate-700">{msg}</p>}
+      {msg && <p className="text-center text-sm font-semibold text-slate-200">{msg}</p>}
 
       {paste !== null && (
         <Modal title="텍스트 붙여넣기로 복원" onClose={() => setPaste(null)}>
-          <p className="mb-2 text-xs text-slate-500">"WKT1:"로 시작하는 텍스트 전체를 붙여넣으세요. 지금 데이터는 덮어써져요.</p>
+          <p className="mb-2 text-xs text-slate-400">"WKT1:"로 시작하는 텍스트 전체를 붙여넣으세요. 지금 데이터는 덮어써져요.</p>
           <textarea className="field h-32 w-full text-left font-mono text-xs" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="WKT1:..." aria-label="백업 텍스트" />
           <div className="mt-3 flex gap-2">
             <button

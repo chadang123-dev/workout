@@ -4,6 +4,7 @@ import { monthLabel, shiftMonth, guessDaily } from '../lib/dates'
 import { fmt, parseAmount } from '../lib/num'
 import type { Goal } from '../lib/types'
 import { EMPTY } from '../lib/defaults'
+import { EMOJI_CHOICES, goalEmoji, guessEmoji } from '../lib/emoji'
 
 export function GoalsPage({ month, setMonth, today }: { month: string; setMonth: (m: string) => void; today: string }) {
   const goals = useWorkout((s) => s.goals[month] ?? EMPTY)
@@ -33,18 +34,18 @@ export function GoalsPage({ month, setMonth, today }: { month: string; setMonth:
             setTimeout(() => setMsg(null), 2500)
           }}
         >
-          📋 지난달 목표 그대로 불러오기 ({prev.length}개)
+          🔁 지난달 목표 그대로 불러오기 ({prev.length}개)
         </button>
       )}
-      {msg && <p className="text-center text-sm font-semibold text-emerald-700">{msg}</p>}
-      {isPast && <p className="text-center text-xs text-slate-500">지난 달 목표를 고치면 그달 달성률도 다시 계산돼요.</p>}
+      {msg && <p className="text-center text-sm font-semibold text-emerald-300">{msg}</p>}
+      {isPast && <p className="text-center text-xs text-slate-400">지난 달 목표를 고치면 그달 달성률도 다시 계산돼요.</p>}
 
       <ul className="space-y-2">
         {goals.map((g) => (
           <GoalRow key={g.id} g={g} onChange={(p) => updateGoal(month, g.id, p)} onRemove={() => confirm(`"${g.name}" 목표를 지울까요? (기록은 남아요)`) && removeGoal(month, g.id)} />
         ))}
       </ul>
-      {goals.length === 0 && <p className="text-center text-sm text-slate-500">이번 달 목표가 아직 없어요. 아래에서 추가해 보세요.</p>}
+      {goals.length === 0 && <p className="text-center text-sm text-slate-400">이번 달 목표가 아직 없어요. 아래에서 추가해 보세요.</p>}
 
       <AddGoal onAdd={(g) => addGoal(month, g)} />
     </div>
@@ -52,9 +53,19 @@ export function GoalsPage({ month, setMonth, today }: { month: string; setMonth:
 }
 
 function GoalRow({ g, onChange, onRemove }: { g: Goal; onChange: (p: Partial<Goal>) => void; onRemove: () => void }) {
+  const [pick, setPick] = useState(false)
   return (
     <li className="card space-y-2 p-3">
-      <div className="grid grid-cols-[1fr_5rem_4.5rem] gap-2">
+      <div className="grid grid-cols-[2.75rem_1fr_4.5rem_4rem] gap-2">
+        <button
+          type="button"
+          onClick={() => setPick((v) => !v)}
+          className="grid h-full place-items-center rounded-xl bg-slate-800 text-xl ring-1 ring-slate-700"
+          aria-label={`${g.name} 이모지 바꾸기`}
+          aria-expanded={pick}
+        >
+          {goalEmoji(g)}
+        </button>
         <input className="field text-left" value={g.name} aria-label="목표명" onChange={(e) => onChange({ name: e.target.value })} />
         <input
           className="field"
@@ -68,12 +79,30 @@ function GoalRow({ g, onChange, onRemove }: { g: Goal; onChange: (p: Partial<Goa
         />
         <input className="field text-left" value={g.unit} aria-label="단위" onChange={(e) => onChange({ unit: e.target.value })} />
       </div>
+      {pick && (
+        <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-950/60 p-2">
+          {EMOJI_CHOICES.map((e) => (
+            <button
+              key={e}
+              type="button"
+              className={`grid h-9 w-9 place-items-center rounded-lg text-lg ${goalEmoji(g) === e ? 'bg-emerald-400/20 ring-1 ring-emerald-400' : 'hover:bg-slate-800'}`}
+              onClick={() => {
+                onChange({ emoji: e })
+                setPick(false)
+              }}
+              aria-label={`이모지 ${e}`}
+            >
+              {e}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="flex items-center justify-between text-xs">
-        <label className="flex items-center gap-2 text-slate-600">
-          <input type="checkbox" className="h-4 w-4 accent-emerald-600" checked={g.daily} onChange={(e) => onChange({ daily: e.target.checked })} />
+        <label className="flex items-center gap-2 text-slate-300">
+          <input type="checkbox" className="h-4 w-4 accent-emerald-400" checked={g.daily} onChange={(e) => onChange({ daily: e.target.checked })} />
           하루 1번까지 (출석형: +1 버튼이 체크로)
         </label>
-        <button className="text-slate-400 hover:text-rose-600" onClick={onRemove}>
+        <button className="text-slate-500 hover:text-rose-400" onClick={onRemove}>
           삭제
         </button>
       </div>
@@ -99,7 +128,7 @@ function AddGoal({ onAdd }: { onAdd: (g: Omit<Goal, 'id'>) => void }) {
         setUnit('')
       }}
     >
-      <div className="text-sm font-bold text-slate-700">+ 새 목표</div>
+      <div className="text-sm font-bold text-slate-200">✨ 새 목표 {name.trim() && <span className="ml-1">{guessEmoji(name)}</span>}</div>
       <div className="grid grid-cols-[1fr_5rem_4.5rem] gap-2">
         <input className="field text-left" placeholder="목표명 (러닝)" value={name} onChange={(e) => setName(e.target.value)} aria-label="새 목표명" />
         <input className="field" inputMode="decimal" placeholder="50" value={target} onChange={(e) => setTarget(e.target.value)} aria-label="새 목표 수치" />
@@ -107,7 +136,7 @@ function AddGoal({ onAdd }: { onAdd: (g: Omit<Goal, 'id'>) => void }) {
       </div>
       <div className="flex flex-wrap gap-1.5">
         {['km', '회', '일', '분', '층'].map((u) => (
-          <button type="button" key={u} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600" onClick={() => setUnit(u)}>
+          <button type="button" key={u} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-slate-300" onClick={() => setUnit(u)}>
             {u}
           </button>
         ))}
@@ -115,7 +144,7 @@ function AddGoal({ onAdd }: { onAdd: (g: Omit<Goal, 'id'>) => void }) {
       <button className="btn-primary w-full py-3" type="submit" disabled={!ok}>
         추가{ok ? ` — ${name.trim()} ${fmt(t!)}${unit.trim()}` : ''}
       </button>
-      <p className="text-[11px] text-slate-400">단위가 일·회·번이면 하루 1번만 세는 출석형으로 자동 설정돼요.</p>
+      <p className="text-[11px] text-slate-500">단위가 일·회·번이면 하루 1번만 세는 출석형으로 자동 설정돼요.</p>
     </form>
   )
 }

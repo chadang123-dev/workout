@@ -2,11 +2,11 @@ import { useState } from 'react'
 import type { Alert, Level } from '../lib/pace'
 
 export const LEVEL_STYLE: Record<Level, string> = {
-  urgent: 'bg-rose-50 text-rose-900 ring-rose-200',
-  impossible: 'bg-orange-50 text-orange-900 ring-orange-200',
-  warn: 'bg-amber-50 text-amber-900 ring-amber-200',
-  good: 'bg-emerald-50 text-emerald-900 ring-emerald-200',
-  done: 'bg-blue-50 text-blue-900 ring-blue-200',
+  urgent: 'bg-rose-500/15 text-rose-200 ring-rose-500/40',
+  impossible: 'bg-orange-500/15 text-orange-200 ring-orange-500/40',
+  warn: 'bg-amber-500/15 text-amber-200 ring-amber-500/40',
+  good: 'bg-emerald-500/15 text-emerald-200 ring-emerald-500/40',
+  done: 'bg-blue-500/15 text-blue-200 ring-blue-500/40',
 }
 
 /** 가장 급한 알럿 1개를 크게, 나머지는 펼쳐 보기 */
@@ -23,7 +23,7 @@ export function AlertBanner({ alerts, daysLeft }: { alerts: Alert[]; daysLeft: n
       </div>
       {rest.length > 0 && (
         <>
-          <button className="w-full text-center text-xs font-semibold text-slate-500" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+          <button className="w-full text-center text-xs font-semibold text-slate-400" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
             {open ? '접기 ▲' : `다른 목표 알림 ${rest.length}개 보기 ▼`}
           </button>
           {open && (
